@@ -9,7 +9,10 @@
                 </div>
                 <div class="my-message-timestamp">
                     <% time_of_msg = obj.created_at %>
-                    <%= "#{time_of_msg.hour}:#{time_of_msg.min}" %>
+                    <% hour, minute = time_of_msg.hour, time_of_msg.min %>
+                    <% hour < 10 ? hour = "0" + hour.to_s : hour = hour.to_s %>
+                    <% minute < 10 ? minute = "0" + minute.to_s : minute = minute.to_s %>
+                    <%= "#{hour}:#{minute}" %>
                 </div>
             </div> 
         <% else %>
@@ -19,18 +22,23 @@
                 </div>
             <% end %>
             <div class="other-message rounded shadow">
-                <div class="other-message-title">
-                    <% sender = User.find(obj.user_id) %>
-                    <% membership = Membership.find_by(chatroom_id: obj.chatroom_id, user_id: obj.user_id) %>
-                    <% membership.role == "member" ? role = "Member" : role = "Admin" %>
-                    <%= sender.username + " (#{role})" %>
-                </div>
+                <% if @last_sender != obj.user_id %>
+                    <div class="other-message-title">
+                        <% sender = User.find(obj.user_id) %>
+                        <% membership = Membership.find_by(chatroom_id: obj.chatroom_id, user_id: obj.user_id) %>
+                        <% membership.role == "member" ? role = "Member" : role = "Admin" %>
+                        <%= sender.username + " (#{role})" %>
+                    </div>
+                <% end %>
                 <div class="message-content">
                     <%= obj.content %>
                 </div>
                 <div class="other-message-timestamp">
                     <% time_of_msg = obj.created_at %>
-                    <%= "#{time_of_msg.hour}:#{time_of_msg.min}" %>
+                    <% hour, minute = time_of_msg.hour, time_of_msg.min %>
+                    <% hour < 10 ? hour = "0" + hour.to_s : hour = hour.to_s %>
+                    <% minute < 10 ? minute = "0" + minute.to_s : minute = minute.to_s %>
+                    <%= "#{hour}:#{minute}" %>
                 </div>
             </div>
         <% end %>

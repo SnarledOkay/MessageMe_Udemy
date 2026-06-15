@@ -5,7 +5,7 @@
 
   <div class="chatroom-header">
     <div>Chatrooms</div>
-    <button class="btn btn-new-group btn-warning" title="New Group">+</button>
+    <%= link_to "Create chatroom", new_chatroom_path, class:"btn btn-new-group btn-warning rounded" %>
   </div>
 
   <div class="chatroom-list">

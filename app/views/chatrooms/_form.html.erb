@@ -1,0 +1,40 @@
+<div class="chatroom-form">
+    <div class="row d-flex justify-content-center">
+        <div class="col-12">
+            <%= render 'shared/errors', obj: @chatroom %>
+            <%= form_with(model:@chatroom,class:"chatroom-input-form shadow bg-success rounded",local:true, data:{turbo: false}) do |form| %>
+                <div class="form-group row">
+                    <%= form.label :name, class:"col-2 col-form-label text-light"%>
+                    <div class="form-group-field col-10">
+                        <%= form.text_field :name, class: "form-control shadow rounded p-2", placeholder:"Enter group chat name" %>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <%= form.label :theme, "Theme color", class:"col-2 col-form-label text-light"%>
+                    <div class="form-group-field col-10">
+                        <%= form.select :theme,
+                            options_for_select(Chatroom.themes.keys.map {|t| [t.humanize,t]}, @chatroom.theme),
+                            {},
+                            {class: "form-select shadow rounded"} %>
+                    </div>
+                </div>
+                <% if @chatroom.new_record? %>
+                    <div class="form-group row">
+                        <%= form.label "Members", class:"col-2 col-form-label text-light"%>
+                        <div class="form-group-field col-10">
+                            <%= form.collection_select :member_ids, @friends, :id, :username, 
+                                {prompt: "Select chat members (must be at least 3):"},
+                                {multiple: true, size: 3, class:"form-select shadow rounded"} %>
+                        </div>
+                    </div>
+                <% end %>
+                <div class = "form-group d-flex justify-content-center">
+                    <%= form.submit(@chatroom.new_record? ? "Create chatroom" : "Save changes", class: "btn btn-warning btn-lg") %>
+                </div>
+            <% end %>
+        </div>
+        <div class="text-center">
+            <%= link_to "Cancel and return to Chatrooms", chatrooms_path, class: "btn btn-secondary" %>
+        </div>
+    </div>
+</div>

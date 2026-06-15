@@ -1,4 +1,4 @@
-<div class="chatbox">
+<div class="chatbox" style="background-color: <%= Chatroom.themes[@chatroom.theme] %>;">
     <div class="chatbox-header">
         <div class="chatbox-avatar">Avatar</div>
         <div class="chatbox-info">
@@ -14,8 +14,8 @@
                 <% if @chatroom.chatroom_type == "chat" %>
                     <% if current_user.is_friend_with?(other_user) %>
                         <% other_user = @chatroom.users.where.not(id: current_user.id).first %>
-                        <% friendship = Friendship.find_by(receiver_id: current_user.id, sender_id: other_user.id, status: "accepted")
-                            .or(Friendship.find_by(receiver_id: other_user.id, sender_id: current_user.id, status: "accepted")).first %>
+                        <% friendship = Friendship.where(receiver_id: current_user.id, sender_id: other_user.id, status: "accepted")
+                            .or(Friendship.where(receiver_id: other_user.id, sender_id: current_user.id, status: "accepted")).first %>
                         <h6>Friend since <%= friendship.updated_at.to_date %></h6>
                     <% else %>
                         <h6>Stranger</h6>
@@ -25,14 +25,57 @@
                 <% end %>
             </div>
         </div>
+        <div class="chatbox-setting dropdown rounded">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Settings
+            </a>
+            <% if @chatroom.chatroom_type == "chat" %>
+                <div class="dropdown-menu">
+                    <%= link_to "Customize chat", new_chatroom_path, class:"dropdown-item" %>
+                    <div class="dropdown-divider"></div>
+                    <% other_user = @chatroom.users.where.not(id: current_user.id).first %>
+                    <%= link_to "Delete chat", chatroom_path(@chatroom), class:"dropdown-item text-danger", data:{turbo_method: :delete, turbo_confirm: "Do you want to delete this chat?"}%>
+                    <% if current_user.is_friend_with?(other_user) %>
+                        <div class="dropdown-divider"></div>
+                        <% friendship = Friendship.where(sender_id: current_user.id, receiver_id: other_user.id).or(Friendship.where(sender_id: other_user.id, receiver_id: current_user.id)).first %>
+                        <%= link_to "Unfriend", friendship_path(friendship), class:"dropdown-item text-warning", data:{turbo_method: :delete, turbo_confirm: "Do you want to unfriend this user?"} %>
+                    <% end %>
+                </div>
+            <% elsif @chatroom.chatroom_type == "groupchat" %>
+                <% membership = Membership.find_by(chatroom_id:@chatroom.id,user_id:current_user.id) %>
+                <div class="dropdown-menu">
+                    <%= link_to "Customize chat", edit_chatroom_path(@chatroom), class:"dropdown-item" %>
+                    <div class="dropdown-divider"></div>
+                    <%= link_to "Leave group", chatroom_membership_path(membership), class:"dropdown-item text-warning", data:{turbo_method: :delete, turbo_confirm: "Do you want to leave group?"} %>
+                    <% if membership.role == "admin" %>
+                        <div class="dropdown-divider"></div>
+                        <%= link_to "Delete group", chatroom_path(@chatroom), class:"dropdown-item text-danger fw-bold", data:{turbo_method: :delete, turbo_confirm: "Do you want to delete this group?"} %>
+                    <% end %>
+                </div>
+            <% end %>
+        </div>
     </div>
     <div class="chatbox-display">
-        <% @messages.each do |message| %>
-            <%= render 'messages/message', obj: message %>
-            <% @last_sender = message.user_id %>
+        <% @messages.group_by { |m| m.created_at.to_date }.each do |date,messages| %>
+            <div class="date-divider text-center">
+                <% date_divider = date.to_s %>
+                <% if date == Date.today %>
+                    <% date_divider = "Today" %>
+                <% elsif date == Date.yesterday %>
+                    <% date_divider = "Yesterday" %>
+                <% end %>
+                <div class="date-divider-date rounded"><%= date_divider %></div>
+            </div>
+            <% messages.each do |msg| %>
+                <%= render 'messages/message', obj: msg %>
+                <% @last_sender = msg.user_id %>
+            <% end %>
         <% end %>
     </div>
-    <div class="chatbox-input">
-        Hehe
-    </div>
+    <%= form_with(model:[@chatroom,@message], class:"chatbox-input", local: true, data:{turbo: false}) do |form| %>
+        <div class="chatbox-text-input">
+            <%= form.text_area :content, class: "form-control", placeholder:"Say something..." %>
+        </div>
+        <%= form.submit "Send", class: "btn btn-warning" %>
+    <% end %>
 </div>

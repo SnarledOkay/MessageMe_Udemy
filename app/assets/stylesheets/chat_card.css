@@ -67,7 +67,7 @@
 }
 
 .chatroom-noti-count {
-  background-color: orange;
+  background-color: red;
   color: white ;
   height: 18px ; 
   width: auto; min-width: 18px ; max-width: 25px ;
@@ -76,5 +76,5 @@
   justify-content: center;
   align-items: center;
   position: absolute;
-  bottom: 20px; right: 50px ;
+  bottom: 20px; right: 40px ;
 }

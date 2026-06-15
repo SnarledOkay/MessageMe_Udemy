@@ -10,15 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_02_093510) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_04_131501) do
   create_table "chatrooms", force: :cascade do |t|
-    t.integer "admin_id"
     t.string "chatroom_type", default: "chat"
     t.datetime "created_at", null: false
     t.string "name"
     t.string "theme", default: "lightgrey"
     t.datetime "updated_at", null: false
-    t.index ["admin_id"], name: "index_chatrooms_on_admin_id"
   end
 
   create_table "friendships", force: :cascade do |t|
@@ -64,7 +62,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_02_093510) do
     t.string "username"
   end
 
-  add_foreign_key "chatrooms", "users", column: "admin_id"
   add_foreign_key "friendships", "users", column: "receiver_id"
   add_foreign_key "friendships", "users", column: "sender_id"
   add_foreign_key "memberships", "chatrooms"

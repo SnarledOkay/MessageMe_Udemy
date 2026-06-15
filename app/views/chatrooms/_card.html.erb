@@ -42,16 +42,18 @@
                 <%= time_ago_in_words(last_message_at) + " ago" %>
             <% end %>
         </div>
-        <div class="chatroom-noti-count rounded">
-            <% membership = obj.memberships.find_by(user_id: current_user.id) %>
-            <% message_count = membership.unread_message_count %>
-            <% if message_count > 0 %>
-                <% if message_count > 99 %>
-                    <div>99+</div>
-                <% else %>
-                    <div><%= message_count.to_s %></div>
+        <% membership = obj.memberships.find_by(user_id: current_user.id) %>
+        <% message_count = membership.unread_message_count %>
+        <% if message_count > 0 %>
+            <div class="chatroom-noti-count rounded">
+                <% if message_count > 0 %>
+                    <% if message_count > 99 %>
+                        <%= "99+" %>
+                    <% else %>
+                        <%= message_count.to_s %>
+                    <% end %>
                 <% end %>
-            <% end %>
-        </div>
+            </div>
+        <% end %>
     </div>
 <% end %>

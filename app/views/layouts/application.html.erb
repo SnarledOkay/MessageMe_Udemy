@@ -33,6 +33,8 @@
       <%= render 'layouts/messages' %>
       <%= yield %>
     </div>
-    <%= render 'layouts/footer' %>
+    <% unless controller_name == 'chatrooms' %>
+      <%= render 'layouts/footer' %>
+    <% end %>
   </body>
 </html>

@@ -1,8 +1,8 @@
-class FriendshipsController < ApplicationController 
+class FriendshipsController < ApplicationController
     before_action :require_logged_in
     def index
-        @sent_requests = Friendship.where(sender_id: current_user.id,status:"pending")
-        @received_requests = Friendship.where(receiver_id: current_user.id,status:"pending")
+        @sent_requests = Friendship.where(sender_id: current_user.id, status: "pending")
+        @received_requests = Friendship.where(receiver_id: current_user.id, status: "pending")
     end
 
     def update
@@ -10,17 +10,22 @@ class FriendshipsController < ApplicationController
         if friendship
             friendship.status = "accepted"
             friendship.save
+            new_chatroom = Chatroom.create(chatroom_type: "chat", theme: "lightcyan")
+            Membership.create(chatroom_id: new_chatroom.id, user_id: current_user.id, role: "member")
+            Membership.create(chatroom_id: new_chatroom.id, user_id: friendship.sender_id, role: "member")
+            Message.create(chatroom_id: new_chatroom.id, message_type: "system", content: "You can now start messaging each other")
+
             flash[:notice] = "Friend request accepted!"
-            redirect_to user_path(params[:sender_id])
+            redirect_to new_chatroom
         else
             flash[:alert] = "Something went wrong."
             redirect_to user_path(params[:sender_id])
         end
     end
 
-    def create 
+    def create
         # "#where" returns a collection, so always true instead of nil
-        exist_friendship = Friendship.find_by(receiver_id: params[:receiver_id],sender_id: current_user.id)&.destroy
+        Friendship.find_by(receiver_id: params[:receiver_id], sender_id: current_user.id)&.destroy
         friendship = Friendship.new(sender_id: current_user.id, receiver_id: params[:receiver_id])
         if friendship.save
             flash[:notice] = "Friend request sent successfully!"
@@ -32,21 +37,19 @@ class FriendshipsController < ApplicationController
     end
 
     def destroy
-        if params[:receiver_id]
-            friendship = Friendship.find_by(receiver_id: params[:receiver_id],sender_id:current_user.id)
-            friendship.destroy
-            flash[:notice] = "Request cancelled successfully!"
-            redirect_to user_path(params[:receiver_id])
-        elsif params[:sender_id]
-            friendship = Friendship.find_by(sender_id: params[:sender_id],receiver_id: current_user.id)
-            friendship.destroy
+        if params[:type] == "cancel"
+            friendship = Friendship.find_by(id: params[:id])
+            friendship&.destroy
+            flash[:notice] = "Request cancelled!"
+        elsif params[:type] == "reject"
+            friendship = Friendship.find_by(id: params[:id])
+            friendship&.destroy
             flash[:notice] = "Request rejected!"
-            redirect_to user_path(params[:sender_id])
         else
-            friendship = Friendship.where(sender_id: current_user.id, receiver_id: params[:friend_id]).or(Friendship.where(sender_id: params[:friend_id],receiver_id: current_user.id)).first
-            friendship.destroy
+            friendship = Friendship.where(sender_id: current_user.id, receiver_id: params[:friend_id]).or(Friendship.where(sender_id: params[:friend_id], receiver_id: current_user.id)).first
+            friendship&.destroy
             flash[:notice] = "Unfriend user successfully!"
-            redirect_to users_path
         end
+        redirect_back fallback_location: root_path
     end
 end

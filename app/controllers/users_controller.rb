@@ -1,10 +1,10 @@
-class UsersController < ApplicationController 
-    before_action :set_user, only: [:show,:edit,:update,:destroy]
-    before_action :require_logged_in, only: [:index,:show,:edit,:update,:destroy]
-    before_action :require_same_user, only: [:edit,:update,:destroy] 
+class UsersController < ApplicationController
+    before_action :set_user, only: [ :show, :edit, :update, :destroy ]
+    before_action :require_logged_in, only: [ :index, :show, :edit, :update, :destroy ]
+    before_action :require_same_user, only: [ :edit, :update, :destroy ]
 
     def index
-        @friends = Friendship.where(sender_id: current_user.id, status: "accepted")
+        @friendships = Friendship.where(sender_id: current_user.id, status: "accepted")
             .or(Friendship.where(receiver_id: current_user.id, status: "accepted"))
     end
 
@@ -12,17 +12,20 @@ class UsersController < ApplicationController
         @user = User.new
     end
 
-    def show 
+    def show
     end
 
     def create
         @user = User.new(user_params)
+        if @user.introduction == ""
+            @user.introduction = "Hi, my name is #{@user.username}"
+        end
         if @user.save
             session[:user_id] = @user.id
             flash[:notice] = "Welcome to MessageMe!"
             redirect_to chatrooms_path
         else
-            render 'new'
+            render "new"
         end
     end
 
@@ -34,7 +37,7 @@ class UsersController < ApplicationController
             flash[:notice] = "Information updated successfully!"
             redirect_to @user
         else
-            render 'edit'
+            render "edit"
         end
     end
 
@@ -51,7 +54,7 @@ class UsersController < ApplicationController
         @user = User.find(params[:id])
     end
     def user_params
-        params.require(:user).permit(:username,:email,:telephone,:introduction,:password,:password_confirmation)
+        params.require(:user).permit(:username, :email, :telephone, :introduction, :password, :password_confirmation)
     end
     def require_same_user
         if current_user != @user

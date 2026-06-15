@@ -7,11 +7,14 @@
 html,
 body {
   height: 100% ;
+  /* overflow: hidden; */
 }
 
 #page-content {
+  /* height: calc(100%-50px); */
   flex: 1 0 auto;
   background-color: lightgrey;
+  /* overflow: hidden; */
 }
 
 #page-navbar{
@@ -101,6 +104,8 @@ body {
 }
 
 .btn-close{
+  width: 20px !important ;
+  height: 20px !important;
   position: absolute;
   top: 25px ; right: 20px;
 }
