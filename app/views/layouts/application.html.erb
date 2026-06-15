@@ -33,7 +33,7 @@
       <%= render 'layouts/messages' %>
       <%= yield %>
     </div>
-    <% unless controller_name == 'chatrooms' %>
+    <% unless ['chatrooms','messages'].include?(controller_name) %>
       <%= render 'layouts/footer' %>
     <% end %>
   </body>

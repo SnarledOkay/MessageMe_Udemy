@@ -19,20 +19,36 @@ class MessagesController < ApplicationController
   end
 
   def edit
+    @message = Message.find(params[:id])
+    if Time.current - @message.created_at > 24.hours
+      flash[:alert] = "You can only modify message within 24 hours"
+      redirect_back fallback_location: root_path
+      return
+    end
+    @chatrooms = Chatroom.all
+    @chatroom = Chatroom.find(params[:chatroom_id])
+
+    @messages = @chatroom.messages
+    render "chatrooms/show"
   end
 
   def update
     @message = Message.find(params[:id])
-    if DateTime.now - @message.created_at > 1000*60*60*24
-      flash[:alert] = "You can only modify this message within 1 day"
-      redirect_to chatroom_path(params[:chatroom_id])
-    end
-    if params[:status] == "deleted"
+    @chatrooms = Chatroom.all
+    @chatroom = @message.chatroom
+    if params[:type] == "delete"
       @message.content = "Message has been deleted"
       @message.deleted = true
       @message.save
-    elsif params[:status] == "updated"
-      @message.update(message_params)
+      redirect_to @message.chatroom
+    else
+      @message.content = message_params[:content]
+      if @message.save
+        flash[:notice] = "Message updated!"
+      else
+        flash[:alert] = @message.errors.full_messages.join(", ")
+      end
+      redirect_to @message.chatroom
     end
   end
 

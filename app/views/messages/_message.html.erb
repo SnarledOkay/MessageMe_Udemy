@@ -3,8 +3,18 @@
 <% else %>
     <div class="message <%= obj.user_id == current_user.id ? 'by-me' : 'by-other' %>">
         <% if obj.user_id == current_user.id %>
+            <div class="my-message-hidden-option">
+                <div class="my-message-setting text-decoration-none" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    ...
+                </div>
+                <div class="my-message-options dropdown-menu rounded p-1">
+                    <%= link_to "Edit message", edit_chatroom_message_path(@chatroom), class:"dropdown-item" %>
+                    <div class="dropdown-divider"></div>
+                    <%= link_to "Delete message", chatroom_message_path(chatroom_id: params[:id], id: obj.id, type: "delete"), class:"dropdown-item text-danger", data:{turbo_method: :patch} %>
+                </div>
+            </div>
             <div class="my-message rounded shadow">
-                <div class="message-content">
+                <div class="message-content <%= obj.deleted ? "deleted" : "normal" %>">
                     <%= obj.content %>
                 </div>
                 <div class="my-message-timestamp">
@@ -30,7 +40,7 @@
                         <%= sender.username + " (#{role})" %>
                     </div>
                 <% end %>
-                <div class="message-content">
+                <div class="message-content <%= obj.deleted ? "deleted" : "normal" %>">
                     <%= obj.content %>
                 </div>
                 <div class="other-message-timestamp">

@@ -26,7 +26,7 @@
             </div>
         </div>
         <div class="chatbox-setting dropdown rounded">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="dropdown-toggle text-decoration-none text-primary" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 Settings
             </a>
             <% if @chatroom.chatroom_type == "chat" %>
@@ -72,10 +72,9 @@
             <% end %>
         <% end %>
     </div>
-    <%= form_with(model:[@chatroom,@message], class:"chatbox-input", local: true, data:{turbo: false}) do |form| %>
-        <div class="chatbox-text-input">
-            <%= form.text_area :content, class: "form-control", placeholder:"Say something..." %>
-        </div>
-        <%= form.submit "Send", class: "btn btn-warning" %>
+    <% @message ||= Message.new %>
+    <% if !@message.new_record? %>
+        <%= link_to "X", chatroom_path(@chatroom) %>
     <% end %>
-</div>
+    <%= render 'messages/form' %>
+</div>      

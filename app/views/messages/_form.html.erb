@@ -1,0 +1,6 @@
+<%= form_with(model:[@chatroom,@message], class:"chatbox-input", local: true, data:{turbo: false}) do |form| %>
+    <div class="chatbox-text-input">
+        <%= form.text_area :content, class: "form-control", placeholder:"Say something..." %>
+    </div>
+    <%= form.submit(@message.new_record? ? "Send" : "Edit", class: "btn btn-warning") %>
+<% end %>
