@@ -16,7 +16,7 @@
             <h5 class="card-title"><%= user.username %></h5>
             <h6 class="card-text text-secondary fst-italic"><%= user.introduction %></h6>
             <div>
-                <%= link_to "Accept request", friendship_path(id: obj.id, type: "accept"), data:{turbo_method: :patch}, class:"friend-request-btn btn btn-success" %>
+                <%= link_to "Accept request", friendship_path(id: obj.id, sender_id: obj.sender_id, type: "accept"), data:{turbo_method: :patch}, class:"friend-request-btn btn btn-success" %>
                 <%= link_to "Reject request", friendship_path(id: obj.id, type: "reject"), data:{turbo_method: :delete}, class: "friend-request-btn btn btn-warning" %>
             </div>
         </div>

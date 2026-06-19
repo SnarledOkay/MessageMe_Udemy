@@ -25,13 +25,19 @@ class User < ApplicationRecord
     has_many :messages
 
     def sent_request_to?(other_user)
-        friendships.exists?(receiver_id: other_user.id)
+        friendships.exists?(receiver_id: other_user.id, status: "pending")
     end
     def receive_request_from?(other_user)
-        friendships.exists?(sender_id: other_user.id)
+        received_friendships.exists?(sender_id: other_user.id, status: "pending")
     end
     def is_friend_with?(other_user)
         friendships.exists?(receiver_id: other_user.id, status: "accepted") ||
         received_friendships.exists?(sender_id: other_user.id, status: "accepted")
+    end
+
+    def friends
+        @sent_friends_id = friendships.where(status: "accepted").pluck(:receiver_id)
+        @received_friends_id = received_friendships.where(status: "accepted").pluck(:sender_id)
+        User.where(id: @sent_friends_id + @received_friends_id)
     end
 end

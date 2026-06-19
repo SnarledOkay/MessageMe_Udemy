@@ -16,10 +16,10 @@ class FriendshipsController < ApplicationController
             Message.create(chatroom_id: new_chatroom.id, message_type: "system", content: "You can now start messaging each other")
 
             flash[:notice] = "Friend request accepted!"
-            redirect_to new_chatroom
+            redirect_back fallback_location: root_path
         else
             flash[:alert] = "Something went wrong."
-            redirect_to user_path(params[:sender_id])
+            redirect_back fallback_location: root_path
         end
     end
 
@@ -29,11 +29,10 @@ class FriendshipsController < ApplicationController
         friendship = Friendship.new(sender_id: current_user.id, receiver_id: params[:receiver_id])
         if friendship.save
             flash[:notice] = "Friend request sent successfully!"
-            redirect_to user_path(params[:receiver_id])
         else
             flash[:alert] = "Something went wrong."
-            redirect_to user_path(params[:receiver_id])
         end
+        redirect_back fallback_location: root_path
     end
 
     def destroy

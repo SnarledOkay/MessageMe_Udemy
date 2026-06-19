@@ -1,0 +1,141 @@
+#add-member-form{
+    width: 600px ; height: 90% ;
+    z-index: 700;
+    background-color: aliceblue;
+    position: absolute;
+    top: 5% ; left: calc(50% - 300px) ;
+    border: 2px solid lightgray;
+}
+
+.add-member-form-header{
+    height: 50px ;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 20px 6px 15px ;
+    border-bottom: 1px solid lightgray;
+}
+
+.add-member-form-name{
+    height: 100% ;
+    width: auto ;
+    font-size: 20px ;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.add-member-form-close{
+    height: 35px ; width: 35px ;
+    border-radius: 50%;
+    border: none ;
+    font-size: 20px ;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    background-color: aliceblue;
+}
+
+.add-member-form-close:hover{
+    background-color: lightgray;
+}
+
+.add-member-form-search{
+    padding: 5px 10px ;
+    border-bottom: 1px solid lightgray;
+}
+
+.add-member-form-search::placeholder{
+    font-style: italic;
+}
+
+.add-member-form-body{
+    height: calc(100% - 145px) ;
+    padding: 6px 12px;
+}
+
+.add-member-form-body-name{
+    font-size: 17px ;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.member-selection-list{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 5px;
+    column-gap: 8px;
+}
+
+.member-selection-card{
+    height: 55px ;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: white;
+    cursor: pointer;
+    padding: 5px ;
+}
+
+.member-selection-card:hover{
+    background-color: lightgray;
+}
+
+.member-selection-card-avatar{
+    width: 40px; height: 40px ;
+    border-radius: 50%;
+    background-color: blueviolet;
+    color: yellow ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.member-selection-card-name{
+    font-size: 18px ;
+    font-weight: 600;
+    margin-left: 6px ;
+}
+
+
+.add-member-form-footer{
+    height: 45px ;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    padding: 6px 12px ;
+    border-top: 1px solid lightgray;
+}
+
+.add-member-form-cancel{
+    height: 100% ;
+    padding: 2px 12px;
+    border: none;
+    background-color: lightgray;
+    font-size: 17px ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-member-form-cancel:hover{
+    background-color: rgb(193, 191, 191);
+}
+
+.add-member-form-submit{
+    width: auto ;
+    height: 100%;
+    padding: 2px 8px ;
+    margin-left: 8px ;
+    font-size: 17px !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-member-form-submit:hover{
+    background-color: orange;
+}
+
+
+

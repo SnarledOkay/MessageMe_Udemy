@@ -1,0 +1,77 @@
+.memberships-index{
+    height: calc(100% - 50px);
+    width: 25%;
+    background-color: aliceblue;
+    border-left: 1px solid lightgray;
+    z-index: 600;
+    position: fixed;
+    right: 0px;
+    transition: right 0.3s ease;
+}
+
+.memberships-index-header{
+    height: 64px; width: 100% ;
+    border-bottom: 1px solid lightgray;
+    padding: 5px 20px 5px 15px;
+    font-size: 16px;
+    display: flex ;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.memberships-index-header-name{
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.memberships-index-header-close{
+    height: 40px ; width: 40px;
+    font-size: 25px; color: gray;
+    border: none ;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center; align-items: center;
+    background-color: aliceblue;
+}
+.memberships-index-header-close:hover{
+    background-color: lightgray;
+}
+
+.memberships-add-member{
+    width: 100% ; height: auto ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 10px 5px 10px ;
+    margin-bottom: 5px;
+    flex-direction: column;
+    gap: 3px ;
+    border-bottom: 1px solid lightgray;
+}
+
+.memberships-add-member-button{
+    width: 90% ; height: 30px ;
+    cursor: pointer;
+    border: 1px solid aliceblue ;
+    background-color: lightskyblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.memberships-add-member-button:hover{
+    background-color: rgb(72, 175, 209);
+    color: white ;
+}
+
+.memberships-index-search{
+    padding: 5px 10px 5px 10px ;
+    margin-bottom: 5px;
+    border-bottom: 1px solid lightgray;
+}
+
+.memberships-index-body{
+    height: calc(100%-60px-50px);
+    overflow-y: auto;
+    padding-left: 8px ; padding-right: 8px;
+}

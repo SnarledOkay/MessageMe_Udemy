@@ -1,0 +1,20 @@
+<div class="memberships-index collapse" id="members-panel">
+    <div class="memberships-index-header">
+        <div>
+            <div class="memberships-index-header-name">Members</div>
+            <div class="memberships-index-header-count"><%= @memberships.size%> member(s)</div>
+        </div>
+        <button class="memberships-index-header-close" data-bs-toggle="collapse" data-bs-target="#members-panel">x</button>
+    </div>
+    <div class="memberships-add-member">
+        <button data-bs-toggle="collapse" data-bs-target="#add-member-form" class="memberships-add-member-button rounded">
+            Invite a friend
+        </button>
+        <input type="text" placeholder="Search member" class="search-input" />
+    </div>
+    <div class="memberships-index-body">
+        <% @memberships.each do |mem| %>
+            <%= render 'memberships/card', obj: mem %>
+        <% end %>
+    </div>
+</div>

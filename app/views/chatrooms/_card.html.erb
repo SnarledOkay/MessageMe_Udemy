@@ -1,4 +1,5 @@
-<%= link_to chatroom_path(obj), class: "chatroom-item #{obj.id == params[:id] ? "active" : ""} rounded" do %>
+<% current_id = (params[:id] || params[:chatroom_id]).to_i %>
+<%= link_to chatroom_path(obj), class: "chatroom-item rounded #{'active' if obj.id == current_id}" do %>
     <div class="chatroom-avatar">
         Hello
     </div>

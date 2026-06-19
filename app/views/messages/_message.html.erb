@@ -5,7 +5,7 @@
         <% if obj.user_id == current_user.id %>
             <div class="my-message-hidden-option">
                 <div class="my-message-setting text-decoration-none" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    ...
+                    ⋮
                 </div>
                 <div class="my-message-options dropdown-menu rounded p-1">
                     <%= link_to "Edit message", edit_chatroom_message_path(@chatroom), class:"dropdown-item" %>

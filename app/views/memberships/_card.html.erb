@@ -1,0 +1,60 @@
+<div class="membership-item rounded" onclick="window.location='<%= user_path(obj.user_id) %>'">
+    <% member = User.find(obj.user_id) %>
+    <div class="membership-avatar">
+        Hello
+    </div>
+    <div class="membership-info">
+        <div class="membership-name"><%= member.username.truncate(20) %></div>
+        <div class="membership-tag fst-italic text-secondary">
+            <% if obj.role == "admin" %>
+                <%= "Admin" %>
+            <% elsif obj.role == "vice_admin" %>
+                <%= "Vice Admin" %>
+            <% else %>
+                <%= current_user.is_friend_with?(member) ? "Friend" : "Stranger" %>
+            <% end %>
+        </div>
+    </div>
+    <% if member != current_user %>
+        <div class="membership-action" onclick="event.stopPropagation();">
+            <% if current_user.is_friend_with?(member) %>
+                <% @chatroom = Chatroom.chat_between(current_user.id, member.id) %>
+                <%= link_to "Message", chatroom_path(@chatroom), class:"membership-single-action btn btn-secondary" %>
+            <% else %>
+                <% if current_user.sent_request_to?(member) %>
+                    <% @friendship = Friendship.find_by(sender_id: current_user.id, receiver_id: member.id) %>
+                    <%= link_to "Resend", friendships_path(receiver_id: member.id), class:"membership-double-action btn btn-primary", data: {turbo_method: :post} %>
+                    <%= link_to "Cancel", friendship_path(id: @friendship.id, type: "cancel"), class:"membership-double-action btn btn-secondary", data: {turbo_method: :delete} %>
+                <% elsif current_user.receive_request_from?(member) %>
+                    <% @friendship = Friendship.find_by(sender_id: member.id, receiver_id: current_user.id) %>
+                    <%= link_to "Accept", friendship_path(@friendship, sender_id: member.id), class:"membership-double-action btn btn-success", data: {turbo_method: :patch} %>
+                    <%= link_to "Reject", friendship_path(id: @friendship.id, type: "reject"), class:"membership-double-action btn btn-warning", data: {turbo_method: :delete} %>
+                <% else %>
+                    <%= link_to "Add friend", friendships_path(receiver_id: member.id), class:"membership-single-action btn btn-primary", data: {turbo_method: :post} %>
+                <% end %>
+            <% end %>
+        </div>
+    <% end %>
+    <% current_membership = Membership.find_by(chatroom_id: obj.chatroom_id, user_id: current_user.id) %>
+    <% if (current_membership.role == "admin" && obj.user_id != current_user.id) ||
+        (current_membership.role == "vice_admin" && obj.user_id != current_user.id) ||
+        obj.role == "member" %>
+        <div class="membership-option">
+            <a class="membership-option-button text-decoration-none text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" onclick="event.stopPropagation();">
+                ⋮
+            </a>
+            <div class="membership-option-dropdown dropdown-menu">
+                <% if current_membership.role == "admin" %>
+                    <% if obj.role == "vice_admin" %>
+                        <%= link_to "Demote to member", chatroom_membership_path(id: obj.id, chatroom_id: obj.chatroom_id, type:"demote"), class:"dropdown-item", data:{turbo_method: :patch} %>
+                    <% else %>
+                        <%= link_to "Assign as Vice admin", chatroom_membership_path(id: obj.id, chatroom_id: obj.chatroom_id, type:"vice"), class:"dropdown-item", data:{turbo_method: :patch} %>
+                        <%= link_to "Assign as Admin", chatroom_membership_path(id: obj.id, chatroom_id: obj.chatroom_id,  type:"admin"), class:"dropdown-item", data:{turbo_method: :patch, turbo_confirm: "Do you want to assign this member as Admin?"} %>
+                    <% end %>
+                    <div class="dropdown-divider"></div>
+                <% end %>
+                <%= link_to "Remove from group", chatroom_membership_path(id: obj.id, chatroom_id: obj.chatroom_id, user_id: obj.user_id, type: "kick"), class:"dropdown-item text-danger", data:{turbo_method: :delete, turbo_confirm: "Do you want to remove this user from group?"} %>
+            </div>
+        </div>
+    <% end %>
+</div>

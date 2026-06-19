@@ -13,6 +13,9 @@ class ChatroomsController < ApplicationController
         end
         @messages = Message.where(chatroom_id: params[:id])
         @message = Message.new
+        @memberships = @chatroom.memberships
+        exist_memberships = @memberships.pluck(:user_id)
+        @friends = current_user.friends.where.not(id: exist_memberships)
 
         session[:last_chatroom_id] = @chatroom.id
     end

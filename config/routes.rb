@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   root "pages#home"
   resources :chatrooms do
     resources :messages, only: [ :create, :destroy, :update, :edit ]
-    resources :memberships, only: [ :index, :destroy, :update ]
+    resources :memberships, except: [ :show, :edit ]
   end
 
   resources :users, except: [ :index ] do
