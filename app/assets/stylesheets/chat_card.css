@@ -5,6 +5,7 @@
   padding: 5px 10px 5px 10px ;
   text-decoration: none;
   min-height: calc(12.5% - 5px);
+  /* max-height: calc(12.5% - 5px); */
   width: 100% ;
   box-sizing: border-box;
   position: relative;

@@ -8,15 +8,12 @@ html,
 body {
   height: 100% ;
   margin: 0 ;
-  /* overflow: hidden; */
 }
 
 #page-content {
-  /* height: calc(100%-50px); */
-  flex: 1 0 auto;
+  height: 100% ;
   background-color: lightgrey;
-  height: calc(100% - 50px) ;
-  /* overflow: hidden; */
+  overflow: hidden;
 }
 
 #page-navbar{
@@ -24,11 +21,9 @@ body {
   display: flex;
   align-items: center;
   font-family: Arial, sans-serif ;
-  padding-left: 8px;
+  padding: 0 8px;
   font-size: 16px ;
   color: black ; font-weight: 500 ;
-  padding-top: 0;
-  padding-bottom: 0 ;
 }
 
 .container-fluid{
@@ -73,8 +68,8 @@ body {
 .jumbotron {
   height: 100% ;
   /* Just gives the name of image, Rails will automatically handle it */
-  /* background-image: url('zani.png'); */
-  background-image: url('lmao.png');
+  background-image: url('zani.png');
+  /* background-image: url('lmao.png'); */
   background-position: center center;
   background-repeat: no-repeat;
   background-size:cover ;
@@ -90,31 +85,48 @@ body {
 }
 
 .message-container{
-  position: absolute;
+  position: fixed ;
   top:63px ; left: 15px ;
   flex-direction: column; 
-  /* gap: 8px ;  */
   z-index: 1000;
   width: 360px ;
+  max-height: 450px ;
+  overflow-y: scroll;
+}
+.message-container::-webkit-scrollbar {
+  display: none;                /* Chrome/Safari */
 }
 
 .alert {
-  padding: 6px 40px 6px 10px ;
+  padding: 6px 40px 6px 10px;
+  margin-bottom: 7px;
   width: 100%; height: auto ;
-  margin-bottom: 8px ;
   background-color: rgba(from var(--bs-alert-bg) r g b / 0.8);
+  position: relative;
 }
 
-.btn-close{
-  width: 20px !important ;
-  height: 20px !important;
+.flash-message-close{
+  width: 25px ; height: 25px ;
+  font-size: 18px;
+  border: none ; background: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   position: absolute;
-  top: 25px ; right: 20px;
+  top: 5px ; right: 5px;
+}
+.flash-message-close:hover{
+  background-color: rgba(245, 165, 165, 0.6);
+}
+.flash-message-close:focus{
+  outline: none;
+  box-shadow: none;
 }
 
 .btn{
   font-size: 17px;
   padding: 5px 10px 5px 10px ;
+  line-height: 1;
 }
 
 #sticky-footer{

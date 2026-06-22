@@ -1,21 +1,22 @@
+<div class="modal-backdrop-custom" id="add-member-backdrop" onclick="closeAddMemberForm()"></div>
 <%= form_with(url: chatroom_memberships_path(@chatroom), method: :post, local: true, data:{turbo: false}) do |form| %>
     <div id="add-member-form" class="collapse rounded">
         <div class="add-member-form-header">
             <div class="add-member-form-name">Invite your friends</div>
-            <button class="add-member-form-close" data-bs-toggle="collapse" data-bs-target="#add-member-form">X</button>
+            <button type="button" class="add-member-form-close" onclick="closeAddMemberForm()">X</button>
         </div>
         <div class="add-member-form-search">
             <input type="text" placeholder="Find a friend..." class="search-input" />
         </div>
         <div class="add-member-form-body">
             <div class="add-member-form-body-name">Friends List</div>
-            <% if @friends.size == 0 %>
+            <% if @invitable_friends.size == 0 %>
                 <div class="text-center fst-italic text-secondary">You have no more friend to invite to this chatroom.</div>
             <% else %>
                 <div class="member-selection-list">
-                    <% @friends.each do |friend| %>
-                        <div class="member-selection-card rounded" onclick="toggleMember(this)">
-                            <input type="checkbox" name="member_ids[]" value="<%= friend.id %>" id="member_<%= friend.id %>" style="display:none">
+                    <% @invitable_friends.each do |friend| %>
+                        <div class="member-selection-card rounded">
+                            <input type="checkbox" name="member_ids[]" value="<%= friend.id %>" id="member_<%= friend.id %>" style="display:none;">
                             <div class="member-selection-card-avatar">Hello</div>
                             <div class="member-selection-card-name"><%= friend.username %></div>
                             <div class="member-check">✓</div>
@@ -25,7 +26,7 @@
             <% end %>
         </div>
         <div class="add-member-form-footer">
-            <button class="add-member-form-cancel rounded" data-bs-toggle="collapse" data-bs-target="#add-member-form">Cancel</button>
+            <button type="button" class="add-member-form-cancel rounded" onclick="closeAddMemberForm()">Cancel</button>
             <%= form.submit "Add members", class:"add-member-form-submit btn btn-warning" %>
         </div>
     </div>

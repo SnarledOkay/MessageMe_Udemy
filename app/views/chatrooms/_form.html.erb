@@ -1,40 +1,38 @@
-<div class="chatroom-form">
-    <div class="row d-flex justify-content-center">
-        <div class="col-12">
-            <%= render 'shared/errors', obj: @chatroom %>
-            <%= form_with(model:@chatroom,class:"chatroom-input-form shadow bg-success rounded",local:true, data:{turbo: false}) do |form| %>
-                <div class="form-group row">
-                    <%= form.label :name, class:"col-2 col-form-label text-light"%>
-                    <div class="form-group-field col-10">
-                        <%= form.text_field :name, class: "form-control shadow rounded p-2", placeholder:"Enter group chat name" %>
-                    </div>
-                </div>
-                <div class="form-group row">
-                    <%= form.label :theme, "Theme color", class:"col-2 col-form-label text-light"%>
-                    <div class="form-group-field col-10">
-                        <%= form.select :theme,
-                            options_for_select(Chatroom.themes.keys.map {|t| [t.humanize,t]}, @chatroom.theme),
-                            {},
-                            {class: "form-select shadow rounded"} %>
-                    </div>
-                </div>
-                <% if @chatroom.new_record? %>
-                    <div class="form-group row">
-                        <%= form.label "Members", class:"col-2 col-form-label text-light"%>
-                        <div class="form-group-field col-10">
-                            <%= form.collection_select :member_ids, @friends, :id, :username, 
-                                {prompt: "Select chat members (must be at least 3):"},
-                                {multiple: true, size: 3, class:"form-select shadow rounded"} %>
-                        </div>
+<div class="modal-backdrop-custom" id="create-chatroom-backdrop" onclick="closeChatroomCreationForm()"></div>
+<%= form_with(model: @new_chatroom, local: true, data: {turbo: false}) do |form| %>
+    <div id="chatroom-creation-form" class="rounded">
+        <div class="chatroom-creation-header">
+            <div class="chatroom-creation-header-name">Create a new chatroom</div>
+            <button type="button" class="chatroom-creation-close" onclick="closeChatroomCreationForm()">X</button>
+        </div>
+        <div class="chatroom-creation-info">
+            <div class="chatroom-creation-set-name">
+                <%= form.label :name, class: "chatroom-creation-label" %>
+                <%= form.text_field :name, placeholder: "Enter chatroom's name", class: "chatroom-creation-name-field" %>
+            </div>
+            <div class="chatroom-creation-set-theme">
+                <%= form.label :theme, class: "chatroom-creation-label" %>
+                <%= form.select :theme, options_for_select(Chatroom.themes.keys.map { |t| [t.humanize, t] }, @new_chatroom.theme),
+                    {},
+                    { class: "chatroom-theme-selection form-select" } %>
+            </div>
+        </div>
+        <div class="chatroom-creation-body">
+            <div class="chatroom-creation-body-header">Invite your friends (Choose at least 2):</div>
+            <div class="member-selection-list">
+                <% @friends.each do |friend| %>
+                    <div class="member-selection-card rounded">
+                        <input type="checkbox" name="chatroom[member_ids][]" value="<%= friend.id %>" id="member_<%= friend.id %>" style="display:none;">
+                        <div class="member-selection-card-avatar">Hello</div>
+                        <div class="member-selection-card-name"><%= friend.username %></div>
+                        <div class="member-check">✓</div>
                     </div>
                 <% end %>
-                <div class = "form-group d-flex justify-content-center">
-                    <%= form.submit(@chatroom.new_record? ? "Create chatroom" : "Save changes", class: "btn btn-warning btn-lg") %>
-                </div>
-            <% end %>
+            </div>
         </div>
-        <div class="text-center">
-            <%= link_to "Cancel and return to Chatrooms", chatrooms_path, class: "btn btn-secondary" %>
+        <div class="chatroom-creation-footer">
+            <button type="button" class="chatroom-creation-cancel btn rounded" onclick="closeChatroomCreationForm()">Cancel</button>
+            <%= form.submit "Create chatroom", class: "chatroom-creation-submit-button btn btn-warning" %>
         </div>
     </div>
-</div>
+<% end %>

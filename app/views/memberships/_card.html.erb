@@ -18,8 +18,8 @@
     <% if member != current_user %>
         <div class="membership-action" onclick="event.stopPropagation();">
             <% if current_user.is_friend_with?(member) %>
-                <% @chatroom = Chatroom.chat_between(current_user.id, member.id) %>
-                <%= link_to "Message", chatroom_path(@chatroom), class:"membership-single-action btn btn-secondary" %>
+                <% @chat_between = Chatroom.chat_between(current_user.id, member.id) %>
+                <%= link_to "Message", chatroom_path(@chat_between), class:"membership-single-action btn btn-secondary" %>
             <% else %>
                 <% if current_user.sent_request_to?(member) %>
                     <% @friendship = Friendship.find_by(sender_id: current_user.id, receiver_id: member.id) %>

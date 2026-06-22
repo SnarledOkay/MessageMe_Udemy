@@ -14,23 +14,30 @@
         </div>
         <div class="chatroom-preview">
             <% last_message = obj.messages.last %>
-            <% if last_message.message_type == "system" || last_message.user_id.nil? %>
-                <% message = "System: " + last_message.content %>
-                <%= truncate(message, length: 40) %>
-            <% else %>
-                <% if last_message.user_id == current_user.id %>
-                    <% message = "You: " + last_message.content %>
+            <% if last_message %>
+                <% if last_message.message_type == "system" || last_message.user_id.nil? %>
+                    <% message = "System: " + last_message.content %>
                     <%= truncate(message, length: 40) %>
                 <% else %>
-                    <% sender = User.find(last_message.user_id) %>
-                    <% if sender %>
-                        <% message = sender.username + ": " + last_message.content %>
+                    <% if last_message.user_id == current_user.id %>
+                        <% message = "You: " + last_message.content %>
                         <%= truncate(message, length: 40) %>
                     <% else %>
-                        <% message = "[Deleted]: " + last_message.content %>
-                        <%= truncate(message, length: 40) %>
+                        <% sender = User.find(last_message.user_id) %>
+                        <% if sender %>
+                            <% message = sender.username + ": " + last_message.content %>
+                            <%= truncate(message, length: 40) %>
+                        <% else %>
+                            <% message = "[Deleted]: " + last_message.content %>
+                            <%= truncate(message, length: 40) %>
+                        <% end %>
                     <% end %>
                 <% end %>
+            <% else %>
+                <% Message.create(chatroom_id: obj.id, message_type: "system", content: "You can now continue messaging each other.") %>
+                <% last_message = obj.messages.last %>
+                <% message = "System: " + last_message.content %>
+                <%= truncate(message, length: 40) %>
             <% end %>
         </div>
     </div>

@@ -1,12 +1,14 @@
-<h1 class="text-center mt-3 mb-3">Friends List</h1>
+<div id="my-friends-display">
+    <h1 class="text-center mt-3 mb-3">Friends List</h1>
 
-<% if @friendships.empty? %>
-    <h6 class="text-center fst-italic text-secondary">You have no friend at the moment.</h6>
-<% else %>
-    <h6 class="text-center text-secondary fst-italic mb-3"><%= "#{@friendships.size} friend(s)"%></h6>
-    <div class="my-friends">
-        <% @friendships.each do |friendship| %>
-            <%= render 'friend', obj: friendship %>
-        <% end %>
-    </div>
-<% end %>
+    <% if @friendships.empty? %>
+        <h6 class="text-center fst-italic text-secondary">You have no friend at the moment.</h6>
+    <% else %>
+        <h6 class="text-center text-secondary fst-italic mb-3"><%= "#{@friendships.size} friend(s)"%></h6>
+        <div class="my-friends">
+            <% @friendships.each do |friendship| %>
+                <%= render 'friend', obj: friendship %>
+            <% end %>
+        </div>
+    <% end %>
+</div>

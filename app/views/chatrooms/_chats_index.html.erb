@@ -5,7 +5,9 @@
 
   <div class="chatroom-header">
     <div>Chatrooms</div>
-    <%= link_to "Create chatroom", new_chatroom_path, class:"btn btn-new-group btn-warning rounded" %>
+    <button class="chatroom-creation-button btn btn-warning rounded" onclick="openChatroomCreationForm()">
+      Create chatroom
+    </button>
   </div>
 
   <div class="chatroom-list">

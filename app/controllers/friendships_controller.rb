@@ -45,7 +45,8 @@ class FriendshipsController < ApplicationController
             friendship&.destroy
             flash[:notice] = "Request rejected!"
         else
-            friendship = Friendship.where(sender_id: current_user.id, receiver_id: params[:friend_id]).or(Friendship.where(sender_id: params[:friend_id], receiver_id: current_user.id)).first
+            # friendship = Friendship.where(sender_id: current_user.id, receiver_id: params[:friend_id]).or(Friendship.where(sender_id: params[:friend_id], receiver_id: current_user.id)).first
+            friendship = Friendship.find(params[:id])
             friendship&.destroy
             flash[:notice] = "Unfriend user successfully!"
         end

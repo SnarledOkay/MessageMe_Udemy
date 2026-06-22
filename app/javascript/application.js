@@ -2,54 +2,6 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 
-// document.addEventListener('DOMContentLoaded', () => {
-//   // Auto-scroll to bottom of messages
-//   const container = document.querySelector('.chatbox-display');
-//   if (container) container.scrollTop = container.scrollHeight;
-
-//   const textarea = document.querySelector('.chatbox-text-input textarea');
-//   const inputContainer = document.querySelector('.chatbox-text-input');
-//   const chatboxInput = document.querySelector('.chatbox-input');
-  
-//   if (!textarea) return;
-
-//   function adjustHeight() {
-//     // Reset height to auto to get proper scrollHeight
-//     textarea.style.height = 'auto';
-    
-//     // Get the new height (capped at max)
-//     let newHeight = Math.min(textarea.scrollHeight, 210);
-    
-//     // Set textarea height
-//     textarea.style.height = newHeight + 'px';
-    
-//     // Adjust the container height (add padding)
-//     let containerHeight = newHeight + 10; // 10px for padding
-//     containerHeight = Math.min(containerHeight, 220);
-//     containerHeight = Math.max(containerHeight, 60);
-    
-//     if (inputContainer) {
-//       inputContainer.style.height = containerHeight + 'px';
-//     }
-    
-//     if (chatboxInput) {
-//       chatboxInput.style.height = containerHeight + 'px';
-//     }
-    
-//     // Keep the chat display scrolled to bottom
-//     if (container) {
-//       container.scrollTop = container.scrollHeight;
-//     }
-//   }
-
-//   textarea.addEventListener('input', function() {
-//     adjustHeight();
-//   });
-
-//   // Initial adjustment
-//   adjustHeight();
-// });
-
 document.addEventListener('turbo:load', initChatbox);
 document.addEventListener('DOMContentLoaded', initChatbox);
 
@@ -105,4 +57,38 @@ function initChatbox() {
   
   // Also adjust on window resize (just in case)
   window.addEventListener('resize', adjustTextareaHeight);
+}
+
+document.addEventListener('DOMContentLoaded',() => {
+  document.querySelectorAll('.member-selection-card').forEach(card =>{
+    card.addEventListener('click', () => {
+      const checkbox = card.querySelector('input[type="checkbox"]');
+      checkbox.checked = !checkbox.checked;
+      card.classList.toggle('selected', checkbox.checked)
+    });
+  });
+});
+
+// document.addEventListener('DOMContentLoaded',() => {
+//   document.getElementById('add-member-form')
+// })
+
+window.openAddMemberForm = function() {
+  document.getElementById('add-member-form').classList.add('show');
+  document.getElementById('add-member-backdrop').classList.add('show');
+};
+
+window.closeAddMemberForm = function(){
+  document.getElementById('add-member-form').classList.remove('show');
+  document.getElementById('add-member-backdrop').classList.remove('show');
+};
+
+window.openChatroomCreationForm = function() {
+  document.getElementById('chatroom-creation-form').classList.add('show');
+  document.getElementById('create-chatroom-backdrop').classList.add('show');
+}
+
+window.closeChatroomCreationForm = function() {
+  document.getElementById('chatroom-creation-form').classList.remove('show');
+  document.getElementById('create-chatroom-backdrop').classList.remove('show');
 }

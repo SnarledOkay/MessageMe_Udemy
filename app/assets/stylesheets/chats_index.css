@@ -1,5 +1,6 @@
 .chatroom-layout{
   height: 100% ;
+  /* max-height: 100% !important; */
   display: flex;
   overflow: hidden;
   font-family: Calibri, sans-serif;
@@ -46,8 +47,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* background-image: url('zani.png'); */
-  background-image: url('lmao.png');
+  background-image: url('zani.png');
+  /* background-image: url('lmao.png'); */
   background-position: center center;
   background-repeat: no-repeat;
   background-size:cover ;
@@ -81,20 +82,18 @@
     background: #fff;
 }
 
-.btn.btn-new-group {
+.chatroom-creation-button {
     color: black;
     border: none;
     height: 28px; width: auto ;
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    line-height: 1;
     border: 1px solid aliceblue;
 }
 
-.btn.btn-new-group:hover {
-    background: #e09400;
-    border: 1px solid blue ;
+.chatroom-creation-button:hover {
+    background: #ebb446;
 }
