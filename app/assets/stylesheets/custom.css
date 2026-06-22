@@ -68,8 +68,7 @@ body {
 .jumbotron {
   height: 100% ;
   /* Just gives the name of image, Rails will automatically handle it */
-  background-image: url('zani.png');
-  /* background-image: url('lmao.png'); */
+  background-image: url('lmao.png');
   background-position: center center;
   background-repeat: no-repeat;
   background-size:cover ;
