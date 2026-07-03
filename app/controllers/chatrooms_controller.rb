@@ -27,13 +27,6 @@ class ChatroomsController < ApplicationController
         session[:last_chatroom_id] = @chatroom.id
     end
 
-    def new
-        @chatroom = Chatroom.new
-        sent_request = current_user.friendships.where(status: "accepted").pluck(:receiver_id)
-        received_request = current_user.received_friendships.where(status: "accepted").pluck(:sender_id)
-        @friends = User.where(id: sent_request + received_request)
-    end
-
     def create
         debugger
         if params[:type] == "private"

@@ -83,7 +83,7 @@ body {
   margin: 2px;
 }
 
-.message-container{
+.flash-message-container{
   position: fixed ;
   top:63px ; left: 15px ;
   flex-direction: column; 
@@ -92,7 +92,7 @@ body {
   max-height: 450px ;
   overflow-y: scroll;
 }
-.message-container::-webkit-scrollbar {
+.flash-message-container::-webkit-scrollbar {
   display: none;                /* Chrome/Safari */
 }
 
